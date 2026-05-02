@@ -1,0 +1,295 @@
+- generic [ref=e1]:
+  - link "মূল কন্টেন্টে যান" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "সিরাজগঞ্জ সেবা - হোম" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]:
+          - generic [ref=e7]: সি
+          - generic [ref=e8]: সিরাজগঞ্জ সেবা
+      - generic [ref=e9]:
+        - navigation "Main" [ref=e10]:
+          - link "হোম" [ref=e11] [cursor=pointer]:
+            - /url: /
+          - link "ডাক্তার" [ref=e12] [cursor=pointer]:
+            - /url: /doctors
+          - link "হাসপাতাল" [ref=e13] [cursor=pointer]:
+            - /url: /hospitals
+          - link "সরকারি অফিস" [ref=e14] [cursor=pointer]:
+            - /url: /gov-offices
+          - link "ইউটিলিটি" [ref=e15] [cursor=pointer]:
+            - /url: /utilities
+          - link "জরুরি" [ref=e16] [cursor=pointer]:
+            - /url: /emergency
+        - group "ভাষা পরিবর্তন করুন" [ref=e17]:
+          - button "বাং" [pressed] [ref=e18]
+          - button "EN" [ref=e19]
+  - main [ref=e20]:
+    - generic [ref=e22]:
+      - heading "সিরাজগঞ্জ সেবা" [level=1] [ref=e23]
+      - paragraph [ref=e24]: সিরাজগঞ্জের সকল সেবা এক জায়গায়
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - 'button "ধরন: সব" [expanded] [active] [ref=e29]':
+            - generic [ref=e30]: সব
+            - img [ref=e31]
+          - listbox [ref=e248]:
+            - option "সব" [selected] [ref=e249]:
+              - generic [ref=e250]: সব
+            - option "ডাক্তার" [ref=e251]:
+              - generic [ref=e252]: 🩺
+              - generic [ref=e253]: ডাক্তার
+            - option "বিশেষজ্ঞ" [ref=e254]:
+              - generic [ref=e255]: ⚕️
+              - generic [ref=e256]: বিশেষজ্ঞ
+            - option "হাসপাতাল" [ref=e257]:
+              - generic [ref=e258]: 🏥
+              - generic [ref=e259]: হাসপাতাল
+            - option "সরকারি অফিস" [ref=e260]:
+              - generic [ref=e261]: 🏛️
+              - generic [ref=e262]: সরকারি অফিস
+            - option "ইউটিলিটি" [ref=e263]:
+              - generic [ref=e264]: ⚡
+              - generic [ref=e265]: ইউটিলিটি
+            - option "অ্যাম্বুলেন্স" [ref=e266]:
+              - generic [ref=e267]: 🚑
+              - generic [ref=e268]: অ্যাম্বুলেন্স
+            - option "রক্ত সংগ্রহ" [ref=e269]:
+              - generic [ref=e270]: 🩸
+              - generic [ref=e271]: রক্ত সংগ্রহ
+            - option "জরুরি নম্বর" [ref=e272]:
+              - generic [ref=e273]: 🚨
+              - generic [ref=e274]: জরুরি নম্বর
+        - generic [ref=e33]:
+          - generic [ref=e34]: খুঁজুন
+          - combobox "খুঁজুন" [ref=e35]
+        - button "খুঁজুন" [ref=e36]:
+          - img [ref=e37]
+      - list [ref=e40]:
+        - listitem [ref=e41]:
+          - generic [ref=e42]: ১৫+
+          - text: ডাক্তার
+        - listitem [ref=e43]: ·
+        - listitem [ref=e44]:
+          - generic [ref=e45]: ১০+
+          - text: হাসপাতাল
+        - listitem [ref=e46]: ·
+        - listitem [ref=e47]:
+          - generic [ref=e48]: ১০০%
+          - text: বিনামূল্যে
+    - region "জরুরি সেবা" [ref=e49]:
+      - generic [ref=e50]:
+        - link "জাতীয় জরুরি সেবায় কল করুন 999" [ref=e51] [cursor=pointer]:
+          - /url: tel:999
+          - generic [ref=e52]: 🚨
+          - generic [ref=e53]: জাতীয় জরুরি
+          - generic [ref=e54]: "999"
+        - link "অ্যাম্বুলেন্স সেবায় কল করুন ১৯৯" [ref=e55] [cursor=pointer]:
+          - /url: tel:199
+          - generic [ref=e56]: 🚑
+          - generic [ref=e57]: অ্যাম্বুলেন্স
+          - generic [ref=e58]: ১৯৯
+        - link "ফায়ার সার্ভিসে কল করুন ১০২" [ref=e59] [cursor=pointer]:
+          - /url: tel:102
+          - generic [ref=e60]: 🔥
+          - generic [ref=e61]: ফায়ার সার্ভিস
+          - generic [ref=e62]: ১০২
+        - link "রক্ত সংগ্রহ কেন্দ্র খুঁজুন" [ref=e63] [cursor=pointer]:
+          - /url: /blood-banks
+          - generic [ref=e64]: 🩸
+          - generic [ref=e65]: রক্ত প্রয়োজন?
+          - generic [ref=e66]: ব্লাড ব্যাংক খুঁজুন →
+    - generic [ref=e68]:
+      - link "ডাক্তার Doctors বিশেষজ্ঞ ডাক্তার খুঁজুন" [ref=e69] [cursor=pointer]:
+        - /url: /doctors
+        - generic [ref=e70]: 🩺
+        - generic [ref=e71]: ডাক্তার
+        - generic [ref=e72]: Doctors
+        - generic [ref=e73]: বিশেষজ্ঞ ডাক্তার খুঁজুন
+      - link "হাসপাতাল Hospitals হাসপাতাল ও ক্লিনিক" [ref=e74] [cursor=pointer]:
+        - /url: /hospitals
+        - generic [ref=e75]: 🏥
+        - generic [ref=e76]: হাসপাতাল
+        - generic [ref=e77]: Hospitals
+        - generic [ref=e78]: হাসপাতাল ও ক্লিনিক
+      - link "সরকারি অফিস Government Offices সরকারি সেবা ও অফিস" [ref=e79] [cursor=pointer]:
+        - /url: /gov-offices
+        - generic [ref=e80]: 🏛️
+        - generic [ref=e81]: সরকারি অফিস
+        - generic [ref=e82]: Government Offices
+        - generic [ref=e83]: সরকারি সেবা ও অফিস
+      - link "ইউটিলিটি Utilities বিদ্যুৎ, পানি, গ্যাস, ইন্টারনেট" [ref=e84] [cursor=pointer]:
+        - /url: /utilities
+        - generic [ref=e85]: ⚡
+        - generic [ref=e86]: ইউটিলিটি
+        - generic [ref=e87]: Utilities
+        - generic [ref=e88]: বিদ্যুৎ, পানি, গ্যাস, ইন্টারনেট
+      - link "অ্যাম্বুলেন্স Ambulance জরুরি পরিবহন (১৯৯)" [ref=e89] [cursor=pointer]:
+        - /url: /ambulance
+        - generic [ref=e90]: 🚑
+        - generic [ref=e91]: অ্যাম্বুলেন্স
+        - generic [ref=e92]: Ambulance
+        - generic [ref=e93]: জরুরি পরিবহন (১৯৯)
+      - link "রক্ত সংগ্রহ Blood Banks ব্লাড ব্যাংক ও রক্তদাতা" [ref=e94] [cursor=pointer]:
+        - /url: /blood-banks
+        - generic [ref=e95]: 🩸
+        - generic [ref=e96]: রক্ত সংগ্রহ
+        - generic [ref=e97]: Blood Banks
+        - generic [ref=e98]: ব্লাড ব্যাংক ও রক্তদাতা
+      - link "জরুরি নম্বর Emergency জরুরি যোগাযোগ" [ref=e99] [cursor=pointer]:
+        - /url: /emergency
+        - generic [ref=e100]: 🚨
+        - generic [ref=e101]: জরুরি নম্বর
+        - generic [ref=e102]: Emergency
+        - generic [ref=e103]: জরুরি যোগাযোগ
+    - generic [ref=e105]:
+      - generic [ref=e106]:
+        - heading "বিশেষজ্ঞ ডাক্তার খুঁজুন" [level=2] [ref=e107]
+        - paragraph [ref=e108]: আপনার প্রয়োজনীয় বিশেষজ্ঞ খুঁজে নিন
+      - paragraph [ref=e109]: শীঘ্রই বিশেষত্বসমূহ যোগ করা হবে।
+    - generic [ref=e111]:
+      - generic [ref=e112]:
+        - heading "জরুরি নম্বরসমূহ" [level=2] [ref=e113]
+        - paragraph [ref=e114]: সরাসরি ট্যাপ করে কল করুন
+      - generic [ref=e115]:
+        - link "জাতীয় জরুরি সেবা - 999 তে কল করুন" [ref=e116] [cursor=pointer]:
+          - /url: tel:999
+          - generic [ref=e117]:
+            - generic [ref=e118]: জাতীয় জরুরি সেবা
+            - generic [ref=e119]: 24/7
+          - generic [ref=e120]: "999"
+          - paragraph [ref=e121]: সমগ্র বাংলাদেশ
+        - link "সরকারি তথ্য সেবা - 333 তে কল করুন" [ref=e122] [cursor=pointer]:
+          - /url: tel:333
+          - generic [ref=e123]:
+            - generic [ref=e124]: সরকারি তথ্য সেবা
+            - generic [ref=e125]: 24/7
+          - generic [ref=e126]: "333"
+          - paragraph [ref=e127]: সমগ্র বাংলাদেশ
+        - link "ফায়ার সার্ভিস ও সিভিল ডিফেন্স - 102 তে কল করুন" [ref=e128] [cursor=pointer]:
+          - /url: tel:102
+          - generic [ref=e129]:
+            - generic [ref=e130]: ফায়ার সার্ভিস ও সিভিল ডিফেন্স
+            - generic [ref=e131]: 24/7
+          - generic [ref=e132]: "102"
+          - paragraph [ref=e133]: সমগ্র বাংলাদেশ
+        - link "জাতীয় অ্যাম্বুলেন্স সেবা - 199 তে কল করুন" [ref=e134] [cursor=pointer]:
+          - /url: tel:199
+          - generic [ref=e135]:
+            - generic [ref=e136]: জাতীয় অ্যাম্বুলেন্স সেবা
+            - generic [ref=e137]: 24/7
+          - generic [ref=e138]: "199"
+          - paragraph [ref=e139]: সমগ্র বাংলাদেশ
+        - link "শিশু সহায়তা - 1098 তে কল করুন" [ref=e140] [cursor=pointer]:
+          - /url: tel:1098
+          - generic [ref=e141]:
+            - generic [ref=e142]: শিশু সহায়তা
+            - generic [ref=e143]: 24/7
+          - generic [ref=e144]: "1098"
+          - paragraph [ref=e145]: সমগ্র বাংলাদেশ
+        - link "নারী ও শিশু নির্যাতন সহায়তা - 109 তে কল করুন" [ref=e146] [cursor=pointer]:
+          - /url: tel:109
+          - generic [ref=e147]:
+            - generic [ref=e148]: নারী ও শিশু নির্যাতন সহায়তা
+            - generic [ref=e149]: 24/7
+          - generic [ref=e150]: "109"
+          - paragraph [ref=e151]: সমগ্র বাংলাদেশ
+        - link "নারী নির্যাতন প্রতিরোধ - 10921 তে কল করুন" [ref=e152] [cursor=pointer]:
+          - /url: tel:10921
+          - generic [ref=e153]:
+            - generic [ref=e154]: নারী নির্যাতন প্রতিরোধ
+            - generic [ref=e155]: 24/7
+          - generic [ref=e156]: "10921"
+          - paragraph [ref=e157]: সমগ্র বাংলাদেশ
+        - link "দুর্নীতি দমন কমিশন - 106 তে কল করুন" [ref=e158] [cursor=pointer]:
+          - /url: tel:106
+          - generic [ref=e160]: দুর্নীতি দমন কমিশন
+          - generic [ref=e161]: "106"
+          - paragraph [ref=e162]: সমগ্র বাংলাদেশ
+        - link "ভোক্তা অধিকার - 16121 তে কল করুন" [ref=e163] [cursor=pointer]:
+          - /url: tel:16121
+          - generic [ref=e165]: ভোক্তা অধিকার
+          - generic [ref=e166]: "16121"
+          - paragraph [ref=e167]: সমগ্র বাংলাদেশ
+        - link "বাংলাদেশ রেলওয়ে - 163 তে কল করুন" [ref=e168] [cursor=pointer]:
+          - /url: tel:163
+          - generic [ref=e170]: বাংলাদেশ রেলওয়ে
+          - generic [ref=e171]: "163"
+          - paragraph [ref=e172]: সমগ্র বাংলাদেশ
+      - link "সকল জরুরি নম্বর দেখুন →" [ref=e174] [cursor=pointer]:
+        - /url: /emergency
+    - generic [ref=e176]:
+      - heading "কিভাবে ব্যবহার করবেন" [level=2] [ref=e178]
+      - generic [ref=e179]:
+        - generic [ref=e180]:
+          - generic [ref=e181]: ১
+          - generic [ref=e182]: খুঁজুন
+          - generic [ref=e183]: সেবার নাম লিখে খুঁজুন
+        - generic [ref=e184]:
+          - generic [ref=e185]: ২
+          - generic [ref=e186]: বেছে নিন
+          - generic [ref=e187]: আপনার কাছাকাছি সেবা দেখুন
+        - generic [ref=e188]:
+          - generic [ref=e189]: ৩
+          - generic [ref=e190]: যোগাযোগ করুন
+          - generic [ref=e191]: সরাসরি কল করুন বা ভিজিট করুন
+    - generic [ref=e193]:
+      - heading "কোন তথ্য ভুল দেখছেন?" [level=2] [ref=e194]
+      - paragraph [ref=e195]: সঠিক তথ্য জানাতে আমাদের সাহায্য করুন
+      - link "আমাদের জানান" [ref=e196] [cursor=pointer]:
+        - /url: /report
+  - contentinfo [ref=e197]:
+    - generic [ref=e198]:
+      - generic [ref=e199]:
+        - generic [ref=e200]:
+          - generic [ref=e202]:
+            - generic [ref=e203]: সি
+            - generic [ref=e204]: সিরাজগঞ্জ সেবা
+          - paragraph [ref=e205]: সিরাজগঞ্জের সকল সেবা এক জায়গায়
+          - paragraph [ref=e206]: এটি একটি জনসেবামূলক প্ল্যাটফর্ম
+        - generic [ref=e207]:
+          - heading "দ্রুত লিংক" [level=2] [ref=e208]
+          - list [ref=e209]:
+            - listitem [ref=e210]:
+              - link "হোম" [ref=e211] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e212]:
+              - link "ডাক্তার" [ref=e213] [cursor=pointer]:
+                - /url: /doctors
+            - listitem [ref=e214]:
+              - link "হাসপাতাল" [ref=e215] [cursor=pointer]:
+                - /url: /hospitals
+            - listitem [ref=e216]:
+              - link "সরকারি অফিস" [ref=e217] [cursor=pointer]:
+                - /url: /gov-offices
+            - listitem [ref=e218]:
+              - link "ইউটিলিটি" [ref=e219] [cursor=pointer]:
+                - /url: /utilities
+            - listitem [ref=e220]:
+              - link "জরুরি" [ref=e221] [cursor=pointer]:
+                - /url: /emergency
+            - listitem [ref=e222]:
+              - link "অ্যাম্বুলেন্স সেবা" [ref=e223] [cursor=pointer]:
+                - /url: /ambulance
+            - listitem [ref=e224]:
+              - link "রক্ত সংগ্রহ" [ref=e225] [cursor=pointer]:
+                - /url: /blood-banks
+        - generic [ref=e226]:
+          - heading "তথ্য" [level=2] [ref=e227]
+          - list [ref=e228]:
+            - listitem [ref=e229]:
+              - link "আমাদের সম্পর্কে" [ref=e230] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e231]:
+              - link "তথ্য সংশোধন করুন" [ref=e232] [cursor=pointer]:
+                - /url: /report
+            - listitem [ref=e233]:
+              - link "যোগাযোগ" [ref=e234] [cursor=pointer]:
+                - /url: /contact
+      - generic [ref=e235]:
+        - paragraph [ref=e236]: © 2026 সিরাজগঞ্জ সেবা
+        - paragraph [ref=e237]: Data sourced from public directories. Report inaccuracies via our report form.
+  - button "Open Next.js Dev Tools" [ref=e243] [cursor=pointer]:
+    - img [ref=e244]
+  - alert [ref=e247]

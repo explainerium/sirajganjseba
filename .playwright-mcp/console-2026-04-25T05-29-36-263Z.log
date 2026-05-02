@@ -1,0 +1,78 @@
+[    1966ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[    2055ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[    2218ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[    2260ms] [LOG] [Fast Refresh] done in 184ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[    2413ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[    2421ms] [LOG] [Fast Refresh] done in 110ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[    8394ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[    8501ms] [LOG] [Fast Refresh] done in 209ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[   68525ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[   68594ms] [LOG] [Fast Refresh] done in 170ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[   68696ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[   70089ms] [LOG] [Fast Refresh] done in 1495ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1465715ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1465732ms] [LOG] [Fast Refresh] done in 125ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1632321ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1632349ms] [LOG] [Fast Refresh] done in 132ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1633691ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1633894ms] [LOG] [Fast Refresh] done in 305ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1636990ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1637125ms] [LOG] [Fast Refresh] done in 237ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1639890ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1639980ms] [LOG] [Fast Refresh] done in 191ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1652723ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1652865ms] [LOG] [Fast Refresh] done in 242ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1653661ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1653669ms] [LOG] [Fast Refresh] done in 110ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1657810ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1663395ms] [LOG] [Fast Refresh] done in 5687ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1694888ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1694948ms] [LOG] [Fast Refresh] done in 162ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1760293ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 1760311ms] [LOG] [Fast Refresh] done in 120ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2033371ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2033505ms] [LOG] [Fast Refresh] done in 235ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2317072ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2322056ms] [LOG] [Fast Refresh] done in 5083ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2324776ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2325189ms] [LOG] [Fast Refresh] done in 514ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2334831ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2334844ms] [LOG] [Fast Refresh] done in 115ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2343533ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2344926ms] [LOG] [Fast Refresh] done in 1496ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2344936ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2345119ms] [LOG] [Fast Refresh] done in 9ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2345413ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2345519ms] [LOG] [Fast Refresh] done in 208ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2347219ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2347285ms] [LOG] [Fast Refresh] done in 168ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2355027ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 2355055ms] [LOG] [Fast Refresh] done in 129ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7129847ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7129878ms] [LOG] [Fast Refresh] done in 148ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7294035ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7294557ms] [LOG] [Fast Refresh] done in 624ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7361373ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7361406ms] [LOG] [Fast Refresh] done in 134ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7374995ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7375068ms] [LOG] [Fast Refresh] done in 176ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7375171ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7375407ms] [LOG] [Fast Refresh] done in 337ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7375807ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7375849ms] [LOG] [Fast Refresh] done in 145ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7379594ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7380145ms] [LOG] [Fast Refresh] done in 643ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7381086ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7381111ms] [LOG] [Fast Refresh] done in 125ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7382333ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7382335ms] [LOG] [Fast Refresh] done in 103ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7382927ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7382933ms] [LOG] [Fast Refresh] done in 107ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7384690ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7384756ms] [LOG] [Fast Refresh] done in 167ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7385116ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7385170ms] [LOG] [Fast Refresh] done in 155ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7385495ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7385512ms] [LOG] [Fast Refresh] done in 119ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7385638ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431
+[ 7385638ms] [LOG] [Fast Refresh] done in 101ms @ http://localhost:3000/_next/static/chunks/0l4u_next_dist_0-myvjj._.js:2431

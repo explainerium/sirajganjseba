@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f3449"/>
+      <stop offset="1" stop-color="#1e5b7a"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.2" cy="0.1" r="0.8">
+      <stop offset="0" stop-color="#fdfcf9" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#fdfcf9" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#spot)"/>
+
+  <!-- Subtle decorative dot pattern -->
+  <g fill="#fdfcf9" opacity="0.06">
+    <circle cx="120" cy="520" r="4"/>
+    <circle cx="180" cy="540" r="3"/>
+    <circle cx="80" cy="580" r="3"/>
+    <circle cx="220" cy="500" r="2"/>
+  </g>
+
+  <!-- Main title -->
+  <text x="600" y="290" font-family="'Fraunces','Hind Siliguri','Noto Serif Bengali',serif" font-size="112" font-weight="700" fill="#fdfcf9" text-anchor="middle" letter-spacing="-2">সিরাজগঞ্জ সেবা</text>
+
+  <!-- Subtitle -->
+  <text x="600" y="380" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="44" font-weight="500" fill="#fdfcf9" text-anchor="middle" opacity="0.95">সিরাজগঞ্জের সকল সেবা এক জায়গায়</text>
+
+  <!-- Tertiary -->
+  <text x="600" y="455" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="28" font-weight="400" fill="#fdfcf9" text-anchor="middle" opacity="0.75">ডাক্তার · হাসপাতাল · সরকারি অফিস · ইউটিলিটি · জরুরি সেবা</text>
+
+  <!-- Logo mark bottom-right -->
+  <g transform="translate(1070,520)">
+    <circle cx="0" cy="0" r="48" fill="#fdfcf9" opacity="0.18"/>
+    <circle cx="0" cy="0" r="36" fill="#fdfcf9"/>
+    <text x="0" y="12" font-family="'Hind Siliguri','Noto Sans Bengali',sans-serif" font-size="40" font-weight="700" fill="#164863" text-anchor="middle">সি</text>
+  </g>
+</svg>

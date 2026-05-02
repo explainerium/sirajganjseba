@@ -1,0 +1,407 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { type FormEvent, useState, useTransition } from "react";
+import { AlertTriangle, Trash2 } from "lucide-react";
+import {
+  Field,
+  FormActions,
+  FormSection,
+  SelectField,
+  TagInput,
+  TextField,
+  TextareaField,
+  slugify,
+} from "@/components/admin/forms/FormPrimitives";
+import { PermissionGate } from "@/components/admin/PermissionGate";
+import { dayBn, ORDERED_DAYS } from "@/lib/format";
+
+export type GovOfficeFormInitial = {
+  id?: string;
+  slug?: string;
+  name_en?: string;
+  name_bn?: string;
+  category_id?: number | null;
+  address_en?: string;
+  address_bn?: string;
+  upazila_id?: number | null;
+  phone?: string;
+  hotline?: string;
+  email?: string;
+  website?: string;
+  operating_hours?: Record<string, string> | null;
+  officer_in_charge?: string;
+  officer_designation?: string;
+  officer_contact?: string;
+  services_offered_bn?: string[];
+  documents_required_bn?: string;
+  fees_info?: string;
+  status?: string;
+};
+
+type Props = {
+  mode: "create" | "edit";
+  initial?: GovOfficeFormInitial;
+  categories: Array<{ id: number; name_bn: string }>;
+  upazilas: Array<{ id: number; name_bn: string }>;
+};
+
+const DEFAULT_HOURS: Record<string, string> = {
+  sun: "9am-5pm",
+  mon: "9am-5pm",
+  tue: "9am-5pm",
+  wed: "9am-5pm",
+  thu: "9am-5pm",
+  fri: "closed",
+  sat: "closed",
+};
+
+// Map full day key → abbreviated canonical key (matches 006 format).
+const ABBREV: Record<string, string> = {
+  sunday: "sun",
+  monday: "mon",
+  tuesday: "tue",
+  wednesday: "wed",
+  thursday: "thu",
+  friday: "fri",
+  saturday: "sat",
+};
+
+function normalizeHours(
+  hours: Record<string, string> | null | undefined,
+): Record<string, string> {
+  if (!hours) return { ...DEFAULT_HOURS };
+  const out: Record<string, string> = {};
+  Object.keys(DEFAULT_HOURS).forEach((abbr) => {
+    const full = Object.keys(ABBREV).find((k) => ABBREV[k] === abbr) ?? abbr;
+    out[abbr] = hours[abbr] ?? hours[full] ?? DEFAULT_HOURS[abbr];
+  });
+  return out;
+}
+
+export function GovOfficeForm({
+  mode,
+  initial = {},
+  categories,
+  upazilas,
+}: Props) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const [nameEn, setNameEn] = useState(initial.name_en ?? "");
+  const [nameBn, setNameBn] = useState(initial.name_bn ?? "");
+  const [slug, setSlug] = useState(initial.slug ?? "");
+  const [slugTouched, setSlugTouched] = useState(mode === "edit");
+  const [categoryId, setCategoryId] = useState<string>(
+    initial.category_id?.toString() ?? "",
+  );
+  const [addressEn, setAddressEn] = useState(initial.address_en ?? "");
+  const [addressBn, setAddressBn] = useState(initial.address_bn ?? "");
+  const [upazilaId, setUpazilaId] = useState<string>(
+    initial.upazila_id?.toString() ?? "",
+  );
+  const [phone, setPhone] = useState(initial.phone ?? "");
+  const [hotline, setHotline] = useState(initial.hotline ?? "");
+  const [email, setEmail] = useState(initial.email ?? "");
+  const [website, setWebsite] = useState(initial.website ?? "");
+  const [hours, setHours] = useState<Record<string, string>>(
+    normalizeHours(initial.operating_hours),
+  );
+  const [officerName, setOfficerName] = useState(initial.officer_in_charge ?? "");
+  const [officerDesignation, setOfficerDesignation] = useState(
+    initial.officer_designation ?? "",
+  );
+  const [officerContact, setOfficerContact] = useState(
+    initial.officer_contact ?? "",
+  );
+  const [services, setServices] = useState<string[]>(
+    initial.services_offered_bn ?? [],
+  );
+  const [documents, setDocuments] = useState(initial.documents_required_bn ?? "");
+  const [fees, setFees] = useState(initial.fees_info ?? "");
+  const [status, setStatus] = useState(initial.status ?? "active");
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+
+    const payload = {
+      name_en: nameEn.trim(),
+      name_bn: nameBn.trim() || null,
+      slug: (slug.trim() || slugify(nameEn)).toLowerCase(),
+      category_id: categoryId ? Number(categoryId) : null,
+      address_en: addressEn.trim(),
+      address_bn: addressBn.trim() || null,
+      upazila_id: upazilaId ? Number(upazilaId) : null,
+      phone: phone.trim() || null,
+      hotline: hotline.trim() || null,
+      email: email.trim() || null,
+      website: website.trim() || null,
+      operating_hours: hours,
+      officer_in_charge: officerName.trim() || null,
+      officer_designation: officerDesignation.trim() || null,
+      officer_contact: officerContact.trim() || null,
+      services_offered_bn: services.length ? services : null,
+      documents_required_bn: documents.trim() || null,
+      fees_info: fees.trim() || null,
+      status,
+    };
+
+    const res =
+      mode === "create"
+        ? await fetch("/api/admin/gov-offices", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          })
+        : await fetch(`/api/admin/gov-offices/${initial.id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+    const body = await res.json().catch(() => ({}));
+    setBusy(false);
+    if (!res.ok) {
+      setError(body?.error ?? "সংরক্ষণ করা যায়নি");
+      return;
+    }
+    startTransition(() => {
+      router.push("/admin/gov-offices");
+      router.refresh();
+    });
+  }
+
+  async function deleteOffice() {
+    if (!initial.id) return;
+    if (!confirm("এই অফিস ডিলিট করবেন?")) return;
+    const res = await fetch(`/api/admin/gov-offices/${initial.id}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      startTransition(() => {
+        router.push("/admin/gov-offices");
+        router.refresh();
+      });
+    } else {
+      const b = await res.json().catch(() => ({}));
+      alert(b?.error ?? "ডিলিট করা যায়নি");
+    }
+  }
+
+  return (
+    <form onSubmit={onSubmit} className="px-4 md:px-8 py-6 space-y-5">
+      <FormSection title="মূল তথ্য">
+        <TextField
+          label="নাম (English)"
+          required
+          value={nameEn}
+          onChange={(e) => {
+            setNameEn(e.target.value);
+            if (!slugTouched) setSlug(slugify(e.target.value));
+          }}
+        />
+        <TextField
+          label="নাম (বাংলা)"
+          required
+          value={nameBn}
+          onChange={(e) => setNameBn(e.target.value)}
+        />
+        <TextField
+          label="Slug"
+          required
+          value={slug}
+          onChange={(e) => {
+            setSlug(e.target.value);
+            setSlugTouched(true);
+          }}
+        />
+        <SelectField
+          label="ক্যাটাগরি"
+          value={categoryId}
+          onChange={(e) => setCategoryId(e.target.value)}
+        >
+          <option value="">— বেছে নিন —</option>
+          {categories.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name_bn}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          label="উপজেলা"
+          value={upazilaId}
+          onChange={(e) => setUpazilaId(e.target.value)}
+        >
+          <option value="">— বেছে নিন —</option>
+          {upazilas.map((u) => (
+            <option key={u.id} value={u.id}>
+              {u.name_bn}
+            </option>
+          ))}
+        </SelectField>
+        <SelectField
+          label="স্ট্যাটাস"
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+        >
+          <option value="active">সক্রিয়</option>
+          <option value="inactive">নিষ্ক্রিয়</option>
+        </SelectField>
+      </FormSection>
+
+      <FormSection title="ঠিকানা">
+        <div className="md:col-span-2">
+          <TextField
+            label="ঠিকানা (English)"
+            required
+            value={addressEn}
+            onChange={(e) => setAddressEn(e.target.value)}
+          />
+        </div>
+        <div className="md:col-span-2">
+          <TextField
+            label="ঠিকানা (বাংলা)"
+            value={addressBn}
+            onChange={(e) => setAddressBn(e.target.value)}
+          />
+        </div>
+      </FormSection>
+
+      <FormSection title="যোগাযোগ">
+        <TextField
+          label="ফোন"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+        />
+        <TextField
+          label="হটলাইন"
+          value={hotline}
+          onChange={(e) => setHotline(e.target.value)}
+        />
+        <TextField
+          label="ইমেইল"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <TextField
+          label="ওয়েবসাইট"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </FormSection>
+
+      <FormSection title="দায়িত্বপ্রাপ্ত কর্মকর্তা">
+        <TextField
+          label="নাম"
+          value={officerName}
+          onChange={(e) => setOfficerName(e.target.value)}
+        />
+        <TextField
+          label="পদবী"
+          value={officerDesignation}
+          onChange={(e) => setOfficerDesignation(e.target.value)}
+        />
+        <TextField
+          label="যোগাযোগ নম্বর"
+          value={officerContact}
+          onChange={(e) => setOfficerContact(e.target.value)}
+        />
+      </FormSection>
+
+      <section className="bg-surface border border-border rounded-2xl p-5 md:p-6">
+        <header className="mb-4">
+          <h2 className="font-display text-lg font-bold text-ink">
+            কার্যকালীন সময়সূচি
+          </h2>
+          <p className="text-sm text-ink-muted mt-0.5">
+            প্রতিটি দিনের সময় নির্ধারণ করুন। বন্ধ হলে &quot;closed&quot;; ২৪ ঘণ্টা
+            হলে &quot;24h&quot;।
+          </p>
+        </header>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {ORDERED_DAYS.map((full) => {
+            const abbr = ABBREV[full] ?? full;
+            return (
+              <div key={abbr}>
+                <label className="block text-sm font-semibold text-ink mb-1.5">
+                  {dayBn(full)}
+                </label>
+                <input
+                  type="text"
+                  value={hours[abbr] ?? ""}
+                  onChange={(e) =>
+                    setHours({ ...hours, [abbr]: e.target.value })
+                  }
+                  className="w-full min-h-[40px] px-3 rounded-lg border border-border focus:outline-none focus:ring-2 focus:ring-primary"
+                  placeholder="9am-5pm / closed / 24h"
+                />
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <FormSection title="সেবা ও ফি">
+        <div className="md:col-span-2">
+          <TagInput
+            label="প্রদত্ত সেবাসমূহ"
+            values={services}
+            onChange={setServices}
+            placeholder="নামজারি, খতিয়ান..."
+          />
+        </div>
+        <div className="md:col-span-2">
+          <TextareaField
+            label="প্রয়োজনীয় কাগজপত্র"
+            value={documents}
+            onChange={(e) => setDocuments(e.target.value)}
+            placeholder="জাতীয় পরিচয়পত্র, ..."
+          />
+        </div>
+        <div className="md:col-span-2">
+          <TextareaField
+            label="ফি সম্পর্কিত তথ্য"
+            value={fees}
+            onChange={(e) => setFees(e.target.value)}
+            placeholder="নামজারি ১১৫০ টাকা..."
+          />
+        </div>
+      </FormSection>
+
+      {error ? (
+        <div className="flex items-start gap-2 rounded-xl border-l-4 border-emergency bg-emergency-bg px-4 py-3 text-sm text-ink">
+          <AlertTriangle
+            className="h-4 w-4 text-emergency shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <div>{error}</div>
+        </div>
+      ) : null}
+
+      <FormActions
+        busy={busy || isPending}
+        submitLabel={mode === "create" ? "যোগ করুন" : "সংরক্ষণ করুন"}
+        cancelHref="/admin/gov-offices"
+        extra={
+          mode === "edit" ? (
+            <PermissionGate permission="entities.delete">
+              <button
+                type="button"
+                onClick={deleteOffice}
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-red-200 text-red-700 hover:bg-red-50 font-medium"
+              >
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                ডিলিট
+              </button>
+            </PermissionGate>
+          ) : null
+        }
+      />
+    </form>
+  );
+}

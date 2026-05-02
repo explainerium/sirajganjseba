@@ -1,0 +1,495 @@
+-- ==============================================================
+-- 011_ambulance_bloodbank_sample.sql
+--
+-- 15 ambulance services + 12 blood banks for Sirajganj district.
+-- All carry data_source='sample' for clean rollback:
+--   DELETE FROM ambulance_services WHERE data_source='sample';
+--   DELETE FROM blood_banks WHERE data_source='sample';
+--
+-- Idempotent via ON CONFLICT (slug) DO NOTHING.
+-- ==============================================================
+
+
+-- ====================== AMBULANCE (15) ======================
+
+INSERT INTO ambulance_services (
+  slug, name_en, name_bn,
+  service_type, ambulance_category,
+  primary_phone, alternate_phone, whatsapp,
+  affiliated_hospital_name,
+  base_address_en, base_address_bn,
+  upazila_id, coverage_area_bn, latitude, longitude,
+  available_24_7, operating_hours,
+  price_range_min, price_range_max, price_note_bn,
+  has_oxygen, has_ventilator, has_defibrillator, has_ac, has_freezing,
+  trained_staff, response_time_minutes, covers_long_distance,
+  data_source, is_verified, status
+) VALUES
+
+-- 1. National Ambulance Service 199
+('national-ambulance-199',
+  'National Ambulance Service 199', 'জাতীয় অ্যাম্বুলেন্স সেবা ১৯৯',
+  'government', 'basic',
+  '199', '999', NULL,
+  NULL,
+  'Bangladesh Fire Service & Civil Defence', 'বাংলাদেশ ফায়ার সার্ভিস ও সিভিল ডিফেন্স',
+  NULL, 'সারা বাংলাদেশ — সিরাজগঞ্জসহ', NULL, NULL,
+  TRUE, NULL,
+  0, 0, 'বিনামূল্যে / ভর্তুকি যুক্ত — জরুরি প্রয়োজনে ১৯৯ ডায়াল করুন',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 15, TRUE,
+  'sample', TRUE, 'active'),
+
+-- 2. Sirajganj Sadar Hospital Ambulance
+('sirajganj-sadar-hospital-ambulance',
+  'Sirajganj Sadar Hospital Ambulance', 'সিরাজগঞ্জ সদর হাসপাতাল অ্যাম্বুলেন্স',
+  'hospital_affiliated', 'basic',
+  '+8801712-100100', '0751-62244', NULL,
+  'Sirajganj 250-bed General Hospital',
+  'Hospital Road, Sirajganj Sadar', 'হাসপাতাল রোড, সিরাজগঞ্জ সদর',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'),
+  'সিরাজগঞ্জ সদর ও পার্শ্ববর্তী এলাকা', 24.4538, 89.7008,
+  TRUE, '{"sun":"00:00-24:00","mon":"00:00-24:00","tue":"00:00-24:00","wed":"00:00-24:00","thu":"00:00-24:00","fri":"00:00-24:00","sat":"00:00-24:00"}'::jsonb,
+  500, 1500, 'হাসপাতালে রোগী আনা-নেওয়ার জন্য বিনামূল্যে; দূরত্ব অনুযায়ী জ্বালানি খরচ',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 20, TRUE,
+  'sample', TRUE, 'active'),
+
+-- 3. Belkuchi Upazila Hospital Ambulance
+('belkuchi-upazila-hospital-ambulance',
+  'Belkuchi Upazila Hospital Ambulance', 'বেলকুচি উপজেলা হাসপাতাল অ্যাম্বুলেন্স',
+  'hospital_affiliated', 'basic',
+  '+8801712-200200', '0751-56401', NULL,
+  'Belkuchi Upazila Health Complex',
+  'Upazila Health Complex, Belkuchi', 'উপজেলা স্বাস্থ্য কমপ্লেক্স, বেলকুচি',
+  (SELECT id FROM upazilas WHERE slug='belkuchi'),
+  'বেলকুচি উপজেলা', 24.3340, 89.6850,
+  TRUE, NULL,
+  500, 1200, 'উপজেলা হাসপাতাল থেকে রেফার রোগীদের জন্য',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 25, FALSE,
+  'sample', TRUE, 'active'),
+
+-- 4. Shahjadpur Upazila Hospital Ambulance
+('shahjadpur-upazila-hospital-ambulance',
+  'Shahjadpur Upazila Hospital Ambulance', 'শাহজাদপুর উপজেলা হাসপাতাল অ্যাম্বুলেন্স',
+  'hospital_affiliated', 'basic',
+  '+8801712-300300', '0751-66401', NULL,
+  'Shahjadpur Upazila Health Complex',
+  'Upazila Health Complex, Shahjadpur', 'উপজেলা স্বাস্থ্য কমপ্লেক্স, শাহজাদপুর',
+  (SELECT id FROM upazilas WHERE slug='shahjadpur'),
+  'শাহজাদপুর উপজেলা', 24.1697, 89.6219,
+  TRUE, NULL,
+  500, 1200, 'উপজেলা হাসপাতাল থেকে রেফার রোগীদের জন্য',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 25, FALSE,
+  'sample', TRUE, 'active'),
+
+-- 5. Ullapara Upazila Hospital Ambulance
+('ullapara-upazila-hospital-ambulance',
+  'Ullapara Upazila Hospital Ambulance', 'উল্লাপাড়া উপজেলা হাসপাতাল অ্যাম্বুলেন্স',
+  'hospital_affiliated', 'basic',
+  '+8801712-400400', '0751-72401', NULL,
+  'Ullapara Upazila Health Complex',
+  'Upazila Health Complex, Ullapara', 'উপজেলা স্বাস্থ্য কমপ্লেক্স, উল্লাপাড়া',
+  (SELECT id FROM upazilas WHERE slug='ullapara'),
+  'উল্লাপাড়া উপজেলা', 24.2783, 89.5350,
+  TRUE, NULL,
+  500, 1200, 'উপজেলা হাসপাতাল থেকে রেফার রোগীদের জন্য',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 25, FALSE,
+  'sample', TRUE, 'active'),
+
+-- 6. Kazipur Upazila Hospital Ambulance
+('kazipur-upazila-hospital-ambulance',
+  'Kazipur Upazila Hospital Ambulance', 'কাজীপুর উপজেলা হাসপাতাল অ্যাম্বুলেন্স',
+  'hospital_affiliated', 'basic',
+  '+8801712-500500', '0751-78401', NULL,
+  'Kazipur Upazila Health Complex',
+  'Upazila Health Complex, Kazipur', 'উপজেলা স্বাস্থ্য কমপ্লেক্স, কাজীপুর',
+  (SELECT id FROM upazilas WHERE slug='kazipur'),
+  'কাজীপুর উপজেলা', 24.6500, 89.6833,
+  TRUE, NULL,
+  500, 1200, 'উপজেলা হাসপাতাল থেকে রেফার রোগীদের জন্য',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 30, FALSE,
+  'sample', TRUE, 'active'),
+
+-- 7. North Bengal Medical College Ambulance
+('north-bengal-medical-college-ambulance',
+  'North Bengal Medical College Ambulance', 'উত্তর বাংলা মেডিকেল কলেজ অ্যাম্বুলেন্স',
+  'hospital_affiliated', 'icu_ac',
+  '+8801712-600600', '+8801712-600601', '+8801712-600600',
+  'North Bengal Medical College Hospital',
+  'Sirajganj-Bogura Highway, Sirajganj', 'সিরাজগঞ্জ-বগুড়া মহাসড়ক, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'),
+  'সিরাজগঞ্জ ও আশপাশের জেলা', 24.4700, 89.7100,
+  TRUE, NULL,
+  2000, 8000, 'ICU অ্যাম্বুলেন্স — ভেন্টিলেটর ও AC সহ; দূরত্ব অনুযায়ী চার্জ',
+  TRUE, TRUE, TRUE, TRUE, FALSE,
+  TRUE, 15, TRUE,
+  'sample', TRUE, 'active'),
+
+-- 8. Sirajganj Private Ambulance Service
+('sirajganj-private-ambulance',
+  'Sirajganj Private Ambulance Service', 'সিরাজগঞ্জ প্রাইভেট অ্যাম্বুলেন্স সার্ভিস',
+  'private', 'ac',
+  '+8801711-111222', '+8801711-111223', '+8801711-111222',
+  NULL,
+  'Station Road, Sirajganj', 'স্টেশন রোড, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'),
+  'সিরাজগঞ্জ জেলা ও দেশের অন্যান্য জেলা', 24.4530, 89.7000,
+  TRUE, NULL,
+  500, 2000, 'AC অ্যাম্বুলেন্স; স্থানীয় ৫০০-১০০০ টাকা, ঢাকা পর্যন্ত ৪০০০-৬০০০',
+  TRUE, FALSE, FALSE, TRUE, FALSE,
+  TRUE, 20, TRUE,
+  'sample', TRUE, 'active'),
+
+-- 9. Care Ambulance Service Sirajganj
+('care-ambulance-sirajganj',
+  'Care Ambulance Service Sirajganj', 'কেয়ার অ্যাম্বুলেন্স সার্ভিস সিরাজগঞ্জ',
+  'private', 'icu',
+  '+8801711-222333', '+8801711-222334', '+8801711-222333',
+  NULL,
+  'Bazaar Road, Sirajganj Sadar', 'বাজার রোড, সিরাজগঞ্জ সদর',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'),
+  'সিরাজগঞ্জ জেলা ও সারা বাংলাদেশ', 24.4540, 89.7010,
+  TRUE, NULL,
+  3000, 10000, 'ICU অ্যাম্বুলেন্স — ভেন্টিলেটর সহ; ঢাকা ট্রিপ ৮০০০-১২০০০',
+  TRUE, TRUE, TRUE, TRUE, FALSE,
+  TRUE, 20, TRUE,
+  'sample', TRUE, 'active'),
+
+-- 10. Friends Ambulance Sirajganj
+('friends-ambulance-sirajganj',
+  'Friends Ambulance Sirajganj', 'ফ্রেন্ডস অ্যাম্বুলেন্স সিরাজগঞ্জ',
+  'private', 'basic',
+  '+8801711-333444', NULL, NULL,
+  NULL,
+  'Mosjid Road, Sirajganj', 'মসজিদ রোড, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'),
+  'সিরাজগঞ্জ পৌরসভা ও সদর উপজেলা', 24.4520, 89.6990,
+  TRUE, NULL,
+  400, 1500, 'বেসিক অ্যাম্বুলেন্স — অক্সিজেন সহ',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 25, FALSE,
+  'sample', TRUE, 'active'),
+
+-- 11. Islami Bank Foundation Ambulance
+('islami-bank-foundation-ambulance',
+  'Islami Bank Foundation Ambulance', 'ইসলামী ব্যাংক ফাউন্ডেশন অ্যাম্বুলেন্স',
+  'ngo', 'basic',
+  '+8801712-700700', '0751-62500', NULL,
+  NULL,
+  'Islami Bank Hospital, Sirajganj', 'ইসলামী ব্যাংক হাসপাতাল, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'),
+  'সিরাজগঞ্জ জেলা', 24.4560, 89.7020,
+  TRUE, NULL,
+  0, 500, 'দরিদ্র রোগীদের জন্য বিনামূল্যে; অন্যদের জন্য ভর্তুকি যুক্ত',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 25, TRUE,
+  'sample', TRUE, 'active'),
+
+-- 12. Red Crescent Ambulance Sirajganj
+('red-crescent-ambulance-sirajganj',
+  'Red Crescent Ambulance Sirajganj', 'রেড ক্রিসেন্ট অ্যাম্বুলেন্স সিরাজগঞ্জ',
+  'ngo', 'basic',
+  '+8801712-800800', '0751-62100', NULL,
+  NULL,
+  'Red Crescent Office, Sirajganj', 'রেড ক্রিসেন্ট অফিস, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'),
+  'সিরাজগঞ্জ জেলা ও পার্শ্ববর্তী এলাকা', 24.4555, 89.7005,
+  TRUE, NULL,
+  0, 800, 'ভর্তুকি যুক্ত মূল্য; দুর্যোগে বিনামূল্যে',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 30, TRUE,
+  'sample', TRUE, 'active'),
+
+-- 13. Shahjadpur Community Ambulance
+('shahjadpur-community-ambulance',
+  'Shahjadpur Community Ambulance', 'শাহজাদপুর কমিউনিটি অ্যাম্বুলেন্স',
+  'private', 'basic',
+  '+8801711-444555', '+8801711-444556', NULL,
+  NULL,
+  'Shahjadpur Bazaar, Shahjadpur', 'শাহজাদপুর বাজার, শাহজাদপুর',
+  (SELECT id FROM upazilas WHERE slug='shahjadpur'),
+  'শাহজাদপুর ও আশপাশের ইউনিয়ন', 24.1697, 89.6219,
+  TRUE, NULL,
+  400, 1500, 'স্থানীয় কমিউনিটি ভিত্তিক সেবা',
+  TRUE, FALSE, FALSE, FALSE, FALSE,
+  TRUE, 25, FALSE,
+  'sample', TRUE, 'active'),
+
+-- 14. Belkuchi Freezing Ambulance
+('belkuchi-freezing-ambulance',
+  'Belkuchi Freezing Ambulance', 'বেলকুচি ফ্রিজিং অ্যাম্বুলেন্স',
+  'private', 'freezing',
+  '+8801711-555666', '+8801711-555667', '+8801711-555666',
+  NULL,
+  'Bazaar Road, Belkuchi', 'বাজার রোড, বেলকুচি',
+  (SELECT id FROM upazilas WHERE slug='belkuchi'),
+  'সিরাজগঞ্জ জেলা ও দেশের অন্যান্য জেলা', 24.3340, 89.6850,
+  TRUE, NULL,
+  3000, 12000, 'মৃতদেহ পরিবহনের জন্য বিশেষ ফ্রিজিং অ্যাম্বুলেন্স; দূরত্ব অনুযায়ী চার্জ',
+  FALSE, FALSE, FALSE, TRUE, TRUE,
+  TRUE, 30, TRUE,
+  'sample', TRUE, 'active'),
+
+-- 15. Sirajganj 24/7 Emergency Ambulance
+('sirajganj-24-7-emergency-ambulance',
+  'Sirajganj 24/7 Emergency Ambulance', 'সিরাজগঞ্জ ২৪/৭ ইমার্জেন্সি অ্যাম্বুলেন্স',
+  'private', 'icu',
+  '+8801711-666777', '+8801711-666778', '+8801711-666777',
+  NULL,
+  'Hospital Road, Sirajganj', 'হাসপাতাল রোড, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'),
+  'সিরাজগঞ্জ জেলা ও সারা বাংলাদেশ', 24.4538, 89.7008,
+  TRUE, NULL,
+  2500, 9000, 'ICU অ্যাম্বুলেন্স — ভেন্টিলেটর সহ; ২৪ ঘণ্টা সেবা',
+  TRUE, TRUE, TRUE, TRUE, FALSE,
+  TRUE, 18, TRUE,
+  'sample', TRUE, 'active')
+
+ON CONFLICT (slug) DO NOTHING;
+
+
+-- ====================== BLOOD BANKS (12) ======================
+
+INSERT INTO blood_banks (
+  slug, name_en, name_bn, bank_type,
+  phone, emergency_phone, hotline, whatsapp, email, facebook_page,
+  address_en, address_bn,
+  upazila_id, latitude, longitude,
+  affiliated_hospital_name,
+  operating_hours, available_24_7,
+  has_a_positive, has_a_negative, has_b_positive, has_b_negative,
+  has_ab_positive, has_ab_negative, has_o_positive, has_o_negative,
+  accepts_donors, provides_blood, testing_services,
+  donation_requirements_bn, donor_benefits_bn,
+  price_per_bag, price_note_bn,
+  data_source, is_verified, status
+) VALUES
+
+-- 1. Sirajganj Sadar Hospital Blood Bank
+('sirajganj-sadar-hospital-blood-bank',
+  'Sirajganj Sadar Hospital Blood Bank', 'সিরাজগঞ্জ সদর হাসপাতাল ব্লাড ব্যাংক',
+  'government',
+  '0751-62244', '+8801712-100101', '+8801712-100101', NULL, NULL, NULL,
+  'Sirajganj 250-bed General Hospital, Hospital Road', 'সিরাজগঞ্জ ২৫০ শয্যা জেনারেল হাসপাতাল, হাসপাতাল রোড',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4538, 89.7008,
+  'Sirajganj 250-bed General Hospital',
+  '{"sun":"00:00-24:00","mon":"00:00-24:00","tue":"00:00-24:00","wed":"00:00-24:00","thu":"00:00-24:00","fri":"00:00-24:00","sat":"00:00-24:00"}'::jsonb,
+  TRUE,
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  TRUE, TRUE, ARRAY['HIV','HBsAg','HCV','VDRL','Malaria'],
+  'বয়স ১৮-৬০ বছর, ওজন কমপক্ষে ৪৫ কেজি, সুস্থ ও রক্তবাহিত রোগমুক্ত। দান করার আগে হালকা খাবার গ্রহণ করুন।',
+  'রক্তদাতা কার্ড, বিনামূল্যে রক্ত পরীক্ষা, ভবিষ্যতে রক্ত প্রয়োজনে অগ্রাধিকার',
+  450, 'সরকারি হাসপাতালে ভর্তুকি যুক্ত মূল্য — ব্যাগ প্রতি ৪৫০ টাকা',
+  'sample', TRUE, 'active'),
+
+-- 2. North Bengal Medical College Blood Bank
+('north-bengal-medical-blood-bank',
+  'North Bengal Medical College Blood Bank', 'উত্তর বাংলা মেডিকেল কলেজ ব্লাড ব্যাংক',
+  'hospital_affiliated',
+  '+8801712-600610', '+8801712-600611', '+8801712-600611', NULL,
+  'bloodbank@northbengalmed.edu.bd', NULL,
+  'North Bengal Medical College Hospital, Sirajganj-Bogura Highway', 'উত্তর বাংলা মেডিকেল কলেজ হাসপাতাল, সিরাজগঞ্জ-বগুড়া মহাসড়ক',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4700, 89.7100,
+  'North Bengal Medical College Hospital',
+  '{"sun":"08:00-22:00","mon":"08:00-22:00","tue":"08:00-22:00","wed":"08:00-22:00","thu":"08:00-22:00","fri":"closed","sat":"08:00-22:00"}'::jsonb,
+  FALSE,
+  TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, TRUE,
+  TRUE, TRUE, ARRAY['HIV','HBsAg','HCV','VDRL','Malaria','Cross-match'],
+  'বয়স ১৮-৬০, ওজন ৪৫+ কেজি, সর্বশেষ দান ৩ মাস আগে। পরিচয়পত্র সাথে আনুন।',
+  'রক্তদাতা সনদপত্র, বিনামূল্যে স্বাস্থ্য পরীক্ষা',
+  650, 'বেসরকারি হাসপাতাল রেট — ব্যাগ প্রতি ৬৫০ টাকা',
+  'sample', TRUE, 'active'),
+
+-- 3. Red Crescent Society Sirajganj Blood Bank
+('red-crescent-blood-bank-sirajganj',
+  'Red Crescent Society Sirajganj Blood Bank', 'রেড ক্রিসেন্ট সোসাইটি সিরাজগঞ্জ ব্লাড ব্যাংক',
+  'ngo',
+  '0751-62100', '+8801712-800810', NULL, '+8801712-800810', NULL,
+  'https://facebook.com/redcrescent.sirajganj',
+  'Red Crescent Office, Sirajganj Sadar', 'রেড ক্রিসেন্ট অফিস, সিরাজগঞ্জ সদর',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4555, 89.7005,
+  NULL,
+  '{"sun":"09:00-17:00","mon":"09:00-17:00","tue":"09:00-17:00","wed":"09:00-17:00","thu":"09:00-17:00","fri":"closed","sat":"09:00-13:00"}'::jsonb,
+  FALSE,
+  TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE,
+  TRUE, TRUE, ARRAY['HIV','HBsAg','HCV','Malaria'],
+  'বয়স ১৮-৬০, ওজন ৪৫+ কেজি, সর্বশেষ দান ৩ মাস আগে।',
+  'রক্তদাতা কার্ড, ভবিষ্যতে রক্ত প্রয়োজনে অগ্রাধিকার, রক্তদাতা সম্মাননা',
+  300, 'রেড ক্রিসেন্ট ভর্তুকি যুক্ত মূল্য',
+  'sample', TRUE, 'active'),
+
+-- 4. Quantum Foundation Blood Donor Sirajganj
+('quantum-foundation-blood-sirajganj',
+  'Quantum Foundation Blood Donor Sirajganj', 'কোয়ান্টাম ফাউন্ডেশন ব্লাড ডোনার সিরাজগঞ্জ',
+  'voluntary_org',
+  '+8801711-777888', '+8801711-777889', NULL, '+8801711-777888', NULL,
+  'https://facebook.com/quantumblood.sirajganj',
+  'Quantum Center, Sirajganj', 'কোয়ান্টাম কেন্দ্র, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4550, 89.7000,
+  NULL,
+  '{"sun":"09:00-21:00","mon":"09:00-21:00","tue":"09:00-21:00","wed":"09:00-21:00","thu":"09:00-21:00","fri":"14:00-21:00","sat":"09:00-21:00"}'::jsonb,
+  FALSE,
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  TRUE, FALSE, ARRAY['HIV','HBsAg','HCV','Donor verification'],
+  'কোয়ান্টাম রক্তদাতা কর্মসূচির সদস্য হলে অগ্রাধিকার। বয়স ১৮-৫৫, ওজন ৪৫+ কেজি।',
+  'কোয়ান্টাম রক্তদাতা পরিচয়পত্র, ফ্রি কাউন্সেলিং',
+  NULL, 'রক্তদাতা সংগঠন — সরাসরি দাতার সাথে যোগাযোগ করিয়ে দেওয়া হয় (বিনামূল্যে)',
+  'sample', TRUE, 'active'),
+
+-- 5. Bandhan Blood Bank Sirajganj
+('bandhan-blood-bank-sirajganj',
+  'Bandhan Blood Bank Sirajganj', 'বন্ধন ব্লাড ব্যাংক সিরাজগঞ্জ',
+  'voluntary_org',
+  '+8801711-888999', NULL, NULL, '+8801711-888999', NULL,
+  'https://facebook.com/bandhanblood.sirajganj',
+  'College Road, Sirajganj', 'কলেজ রোড, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4545, 89.6995,
+  NULL,
+  NULL, FALSE,
+  TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE, TRUE,
+  TRUE, FALSE, ARRAY['Donor verification'],
+  'রক্তদাতা সংগঠনের সদস্য হিসেবে যোগ দিন — সদস্য হলে বছরে কমপক্ষে ১ বার রক্ত দান।',
+  'রক্তদাতা পরিচয়পত্র, সংগঠনের সদস্যপদ',
+  NULL, 'বিনামূল্যে — সরাসরি দাতার সাথে যোগাযোগ করিয়ে দেওয়া হয়',
+  'sample', TRUE, 'active'),
+
+-- 6. Sandhani Sirajganj Medical Unit
+('sandhani-sirajganj',
+  'Sandhani Sirajganj Medical Unit', 'সন্ধানী সিরাজগঞ্জ মেডিকেল ইউনিট',
+  'voluntary_org',
+  '+8801711-999000', NULL, NULL, '+8801711-999000', NULL,
+  'https://facebook.com/sandhani.sirajganj',
+  'Medical College Road, Sirajganj', 'মেডিকেল কলেজ রোড, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4720, 89.7110,
+  NULL,
+  '{"sun":"08:00-20:00","mon":"08:00-20:00","tue":"08:00-20:00","wed":"08:00-20:00","thu":"08:00-20:00","fri":"closed","sat":"08:00-20:00"}'::jsonb,
+  FALSE,
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  TRUE, FALSE, ARRAY['HIV','HBsAg','HCV','VDRL'],
+  'মেডিকেল কলেজ ছাত্রদের পরিচালিত — যেকোনো প্রয়োজনে যোগাযোগ করুন। দাতার বয়স ১৮+, ওজন ৪৫+ কেজি।',
+  'সন্ধানী সদস্যপদ, রক্তদান সনদ',
+  NULL, 'বিনামূল্যে রক্ত সরবরাহের ব্যবস্থা',
+  'sample', TRUE, 'active'),
+
+-- 7. Badhan Blood Donor Organization Sirajganj
+('badhan-blood-donor-sirajganj',
+  'Badhan Blood Donor Organization Sirajganj', 'বাঁধন রক্তদাতা সংগঠন সিরাজগঞ্জ',
+  'voluntary_org',
+  '+8801712-111000', NULL, NULL, '+8801712-111000', NULL,
+  'https://facebook.com/badhan.sirajganj',
+  'University Road, Sirajganj', 'বিশ্ববিদ্যালয় রোড, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4530, 89.7000,
+  NULL,
+  NULL, FALSE,
+  TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE, TRUE,
+  TRUE, FALSE, ARRAY['Donor verification'],
+  'বিশ্ববিদ্যালয় ও কলেজ ছাত্র-ছাত্রীদের পরিচালিত। সদস্যদের ডেটাবেস থেকে দাতা সংগ্রহ।',
+  'বাঁধন সদস্যপদ, ফ্রি রক্ত গ্রুপ পরীক্ষা',
+  NULL, 'বিনামূল্যে — দাতার সাথে সরাসরি সংযোগ',
+  'sample', TRUE, 'active'),
+
+-- 8. Shahjadpur Hospital Blood Bank
+('shahjadpur-hospital-blood-bank',
+  'Shahjadpur Hospital Blood Bank', 'শাহজাদপুর হাসপাতাল ব্লাড ব্যাংক',
+  'hospital_affiliated',
+  '0751-66401', '+8801712-300310', NULL, NULL, NULL, NULL,
+  'Shahjadpur Upazila Health Complex', 'শাহজাদপুর উপজেলা স্বাস্থ্য কমপ্লেক্স',
+  (SELECT id FROM upazilas WHERE slug='shahjadpur'), 24.1697, 89.6219,
+  'Shahjadpur Upazila Health Complex',
+  '{"sun":"08:00-20:00","mon":"08:00-20:00","tue":"08:00-20:00","wed":"08:00-20:00","thu":"08:00-20:00","fri":"closed","sat":"08:00-14:00"}'::jsonb,
+  FALSE,
+  TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE,
+  TRUE, TRUE, ARRAY['HIV','HBsAg','HCV','Malaria'],
+  'বয়স ১৮-৬০, ওজন ৪৫+ কেজি। সাথে পরিচয়পত্র আনুন।',
+  'রক্তদাতা সনদ',
+  450, 'উপজেলা হাসপাতাল রেট — ব্যাগ প্রতি ৪৫০ টাকা',
+  'sample', TRUE, 'active'),
+
+-- 9. Belkuchi Blood Donation Center
+('belkuchi-blood-donation-center',
+  'Belkuchi Blood Donation Center', 'বেলকুচি রক্তদান কেন্দ্র',
+  'voluntary_org',
+  '+8801712-222000', NULL, NULL, '+8801712-222000', NULL,
+  'https://facebook.com/belkuchi.blood',
+  'Bazaar Road, Belkuchi', 'বাজার রোড, বেলকুচি',
+  (SELECT id FROM upazilas WHERE slug='belkuchi'), 24.3340, 89.6850,
+  NULL,
+  NULL, FALSE,
+  TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE,
+  TRUE, FALSE, ARRAY['Donor verification'],
+  'স্থানীয় রক্তদাতাদের সংগঠন — যোগাযোগ করলে দাতা পাঠানো হয়।',
+  'রক্তদাতা সম্মাননা',
+  NULL, 'বিনামূল্যে',
+  'sample', TRUE, 'active'),
+
+-- 10. Ullapara Community Blood Bank
+('ullapara-community-blood-bank',
+  'Ullapara Community Blood Bank', 'উল্লাপাড়া কমিউনিটি ব্লাড ব্যাংক',
+  'voluntary_org',
+  '+8801712-333000', NULL, NULL, '+8801712-333000', NULL,
+  'https://facebook.com/ullapara.blood',
+  'Bazar Road, Ullapara', 'বাজার রোড, উল্লাপাড়া',
+  (SELECT id FROM upazilas WHERE slug='ullapara'), 24.2783, 89.5350,
+  NULL,
+  NULL, FALSE,
+  TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE, FALSE,
+  TRUE, FALSE, ARRAY['Donor verification'],
+  'উল্লাপাড়া কমিউনিটির স্বেচ্ছাসেবী রক্তদাতা সংগঠন।',
+  'রক্তদাতা পরিচয়পত্র',
+  NULL, 'বিনামূল্যে',
+  'sample', TRUE, 'active'),
+
+-- 11. Islami Bank Hospital Blood Bank
+('islami-bank-blood-bank-sirajganj',
+  'Islami Bank Hospital Blood Bank', 'ইসলামী ব্যাংক হাসপাতাল ব্লাড ব্যাংক',
+  'hospital_affiliated',
+  '+8801712-700710', '+8801712-700711', NULL, NULL, NULL, NULL,
+  'Islami Bank Hospital, Sirajganj', 'ইসলামী ব্যাংক হাসপাতাল, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4560, 89.7020,
+  'Islami Bank Hospital Sirajganj',
+  '{"sun":"08:00-22:00","mon":"08:00-22:00","tue":"08:00-22:00","wed":"08:00-22:00","thu":"08:00-22:00","fri":"14:00-22:00","sat":"08:00-22:00"}'::jsonb,
+  FALSE,
+  TRUE, TRUE, TRUE, FALSE, TRUE, FALSE, TRUE, TRUE,
+  TRUE, TRUE, ARRAY['HIV','HBsAg','HCV','VDRL','Malaria'],
+  'বয়স ১৮-৬০, ওজন ৪৫+ কেজি, সুস্থ ও রক্তবাহিত রোগমুক্ত।',
+  'রক্তদাতা সনদ, বিনামূল্যে স্বাস্থ্য পরীক্ষা',
+  500, 'হাসপাতাল রেট — ব্যাগ প্রতি ৫০০ টাকা',
+  'sample', TRUE, 'active'),
+
+-- 12. Private Diagnostic Center Blood Bank Sirajganj
+('private-diagnostic-blood-bank-sirajganj',
+  'Private Diagnostic Center Blood Bank', 'প্রাইভেট ডায়াগনস্টিক ব্লাড ব্যাংক সিরাজগঞ্জ',
+  'private',
+  '+8801711-101010', NULL, '+8801711-101010', NULL, NULL, NULL,
+  'Hospital Road, Sirajganj', 'হাসপাতাল রোড, সিরাজগঞ্জ',
+  (SELECT id FROM upazilas WHERE slug='sirajganj-sadar'), 24.4540, 89.7010,
+  NULL,
+  '{"sun":"09:00-21:00","mon":"09:00-21:00","tue":"09:00-21:00","wed":"09:00-21:00","thu":"09:00-21:00","fri":"closed","sat":"09:00-21:00"}'::jsonb,
+  FALSE,
+  TRUE, TRUE, TRUE, TRUE, TRUE, FALSE, TRUE, TRUE,
+  TRUE, TRUE, ARRAY['HIV','HBsAg','HCV','VDRL','Malaria','Cross-match'],
+  'বয়স ১৮-৬০, ওজন ৪৫+ কেজি।',
+  'রক্তদাতা সনদ',
+  800, 'বেসরকারি রেট — ব্যাগ প্রতি ৮০০ টাকা',
+  'sample', TRUE, 'active')
+
+ON CONFLICT (slug) DO NOTHING;
+
+
+-- Sanity checks
+SELECT 'ambulance' AS kind, service_type, COUNT(*)
+  FROM ambulance_services
+  WHERE data_source = 'sample'
+  GROUP BY service_type
+  ORDER BY service_type;
+
+SELECT 'blood_bank' AS kind, bank_type, COUNT(*)
+  FROM blood_banks
+  WHERE data_source = 'sample'
+  GROUP BY bank_type
+  ORDER BY bank_type;
